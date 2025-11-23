@@ -1,0 +1,14 @@
+TileMapLayer
+AnimationPlayer
+AnimationTree
+Sprite2D
+Node2D
+AnimatedSprite2D
+CharacterBody2D
+Timer
+TextureRect
+HBoxContainer
+Container
+Label
+Button
+TextureButton

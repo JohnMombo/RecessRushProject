@@ -1,0 +1,190 @@
+[gd_scene load_steps=14 format=3 uid="uid://brg7u0i4fk81x"]
+
+[ext_resource type="Script" uid="uid://dwvngmjrqmcf7" path="res://characters/Recess_Player/Recess_Player.gd" id="1_eoydd"]
+[ext_resource type="Texture2D" uid="uid://b7rhtttevhxtj" path="res://characters/ground_shadow.png" id="2_b72pp"]
+[ext_resource type="Texture2D" uid="uid://dhuwrw08lgdte" path="res://GameAssets/MainGameAssets/(M)-main-character.png" id="3_schtr"]
+
+[sub_resource type="Animation" id="Animation_i2atb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_v1x4v"]
+resource_name = "RecessPlayer_Idle_Down"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_qkhc4"]
+resource_name = "RecessPlayer_Idle_Left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_i2d1v"]
+resource_name = "RecessPlayer_Idle_Right"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+
+[sub_resource type="Animation" id="Animation_6oxry"]
+resource_name = "RecessPlayer_Idle_Up"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_a7cny"]
+resource_name = "RecessPlayer_Walk_Down"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_7m8v3"]
+resource_name = "RecessPlayer_Walk_Left"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.001708908, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_xuvpb"]
+resource_name = "RecessPlayer_Walk_Right"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [9, 8]
+}
+
+[sub_resource type="Animation" id="Animation_eihqx"]
+resource_name = "RecessPlayer_Walk_Up"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x5osd"]
+_data = {
+&"RESET": SubResource("Animation_i2atb"),
+&"RecessPlayer_Idle_Down": SubResource("Animation_v1x4v"),
+&"RecessPlayer_Idle_Left": SubResource("Animation_qkhc4"),
+&"RecessPlayer_Idle_Right": SubResource("Animation_i2d1v"),
+&"RecessPlayer_Idle_Up": SubResource("Animation_6oxry"),
+&"RecessPlayer_Walk_Down": SubResource("Animation_a7cny"),
+&"RecessPlayer_Walk_Left": SubResource("Animation_7m8v3"),
+&"RecessPlayer_Walk_Right": SubResource("Animation_xuvpb"),
+&"RecessPlayer_Walk_Up": SubResource("Animation_eihqx")
+}
+
+[node name="Recess_Player" type="Node2D"]
+script = ExtResource("1_eoydd")
+
+[node name="GroundShadow" type="Sprite2D" parent="."]
+modulate = Color(0.8980392, 0.8784314, 0.83137256, 0.6039216)
+z_index = -1
+z_as_relative = false
+position = Vector2(-4.7683716e-07, -5.9604645e-07)
+scale = Vector2(0.26190478, 0.38461536)
+texture = ExtResource("2_b72pp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -0.99999994)
+texture = ExtResource("3_schtr")
+hframes = 10
+vframes = 2
+frame = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_x5osd")
+}

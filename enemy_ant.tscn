@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://c3ev6lb066h2o"]
+
+[ext_resource type="Script" uid="uid://f8yw304x2d25" path="res://enemy_ant.gd" id="1_43slt"]
+[ext_resource type="Texture2D" uid="uid://b7rhtttevhxtj" path="res://characters/ground_shadow.png" id="1_be7jx"]
+[ext_resource type="Texture2D" uid="uid://bwdggkrovr7cu" path="res://GameAssets/SAMPLE PACK - Pixel Gnome Bug Pack/SAMPLE PACK - Pixel Gnome Bug Pack/Ant.png" id="1_d8veo"]
+[ext_resource type="Texture2D" uid="uid://bk6rurt73hvd0" path="res://GameAssets/SAMPLE PACK - Pixel Gnome Bug Pack/SAMPLE PACK - Pixel Gnome Bug Pack/Ant RedOutline.png" id="4_43slt"]
+
+[sub_resource type="Animation" id="Animation_5cyn4"]
+resource_name = "Ant_Damaged"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("4_43slt"), ExtResource("1_d8veo")]
+}
+
+[sub_resource type="Animation" id="Animation_43slt"]
+resource_name = "Ant_Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_no2p7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_d8veo")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mkbd3"]
+_data = {
+&"Ant_Damaged": SubResource("Animation_5cyn4"),
+&"Ant_Idle": SubResource("Animation_43slt"),
+&"RESET": SubResource("Animation_no2p7")
+}
+
+[node name="Enemy_Ant" type="Node2D"]
+script = ExtResource("1_43slt")
+
+[node name="GroundShadow" type="Sprite2D" parent="."]
+modulate = Color(0.8980392, 0.8784314, 0.83137256, 0.5019608)
+z_index = -1
+z_as_relative = false
+position = Vector2(-6.556511e-07, 0)
+scale = Vector2(0.23809525, 0.34615386)
+texture = ExtResource("1_be7jx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+rotation = 1.5707964
+texture = ExtResource("1_d8veo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_mkbd3")
+}

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2m608gyssept"]
+
+[ext_resource type="Script" uid="uid://ojg88pe48jk5" path="res://mob.gd" id="1_xhyow"]
+[ext_resource type="PackedScene" uid="uid://c3ev6lb066h2o" path="res://enemy_ant.tscn" id="2_p11y5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nokgg"]
+radius = 28.571426
+
+[node name="Mob" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+platform_floor_layers = 4294967040
+script = ExtResource("1_xhyow")
+
+[node name="Enemy_Ant" parent="." instance=ExtResource("2_p11y5")]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.7, 0.7)
+shape = SubResource("CircleShape2D_nokgg")
+debug_color = Color(0.701961, 0.282353, 0.352941, 0.419608)

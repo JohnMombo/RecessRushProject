@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://djduakhxt4aoy"]
+
+[ext_resource type="Texture2D" uid="uid://clg4ajuuyyav8" path="res://GameAssets/World of Solaria Rural Village Update 08d DEMO/World Store Down.png" id="1_bc8wp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2vnt"]
+size = Vector2(217, 221)
+
+[node name="Store_Down" type="StaticBody2D"]
+
+[node name="WorldStoreDown" type="Sprite2D" parent="."]
+position = Vector2(-2, 0)
+scale = Vector2(2.27, 2.631)
+texture = ExtResource("1_bc8wp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, -0.5)
+shape = SubResource("RectangleShape2D_b2vnt")

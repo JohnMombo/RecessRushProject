@@ -1,0 +1,6 @@
+res://survivors_game.tscn
+res://player.tscn
+res://gun.tscn
+res://mob.tscn
+res://RecessRushgame.gd
+res://enemy_ant.tscn

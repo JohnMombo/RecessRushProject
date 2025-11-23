@@ -1,0 +1,156 @@
+[gd_scene load_steps=14 format=3 uid="uid://dsw8raqgacxsc"]
+
+[ext_resource type="Script" uid="uid://bjpua3hfywlnl" path="res://player.gd" id="1_73bic"]
+[ext_resource type="PackedScene" uid="uid://brg7u0i4fk81x" path="res://recess_player.tscn" id="2_hqtel"]
+[ext_resource type="PackedScene" uid="uid://cphcr81upg72i" path="res://gun.tscn" id="3_bt0kc"]
+[ext_resource type="Texture2D" uid="uid://c0mp08i5slicd" path="res://GameAssets/Coin/Coin16.png" id="4_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://bsrs7j6o7cet1" path="res://GameAssets/Food icons/1x upscale/24. Cooked chicken.png" id="5_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://t5m428vjwhf2" path="res://GameAssets/Food icons/1x upscale/38. Rice.png" id="6_nvl01"]
+[ext_resource type="Texture2D" uid="uid://b1jagaq2uf6xs" path="res://GameAssets/Food icons/1x upscale/56. Pink cup.png" id="7_ivps1"]
+[ext_resource type="Texture2D" uid="uid://c1ypkh220f6xh" path="res://GameAssets/Food icons/1x upscale/19. Jam bread.png" id="8_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://bclwtbkguoito" path="res://GameAssets/PauseButton.png" id="9_606se"]
+[ext_resource type="Texture2D" uid="uid://dcccqy6l3ohj3" path="res://GameAssets/HourGlass.png" id="10_nvl01"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_csncd"]
+size = Vector2(26, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7ghd"]
+size = Vector2(30, 34)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a5sny"]
+bg_color = Color(0.12937266, 0.8344438, 1.1551381e-06, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+platform_floor_layers = 4294967040
+script = ExtResource("1_73bic")
+
+[node name="Recess_Player" parent="." instance=ExtResource("2_hqtel")]
+position = Vector2(9.536743e-07, 2.3841858e-07)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_csncd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+
+[node name="GameHud" type="CanvasLayer" parent="Camera2D"]
+
+[node name="HUD" type="Control" parent="Camera2D/GameHud"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 470.0
+offset_bottom = 290.0
+
+[node name="CoinsContainer" type="HBoxContainer" parent="Camera2D/GameHud/HUD"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 11.0
+offset_right = 46.0
+offset_bottom = 37.0
+alignment = 1
+
+[node name="CoinsIcon" type="TextureRect" parent="Camera2D/GameHud/HUD/CoinsContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("4_n7ghd")
+expand_mode = 2
+
+[node name="CoinsLabel" type="Label" parent="Camera2D/GameHud/HUD/CoinsContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "0"
+
+[node name="MealsContainer" type="HBoxContainer" parent="Camera2D/GameHud/HUD"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 59.0
+offset_top = 14.0
+offset_right = 168.0
+offset_bottom = 34.0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="ChickenIcon" type="TextureRect" parent="Camera2D/GameHud/HUD/MealsContainer"]
+modulate = Color(0.0627451, 0.0627451, 0.0627451, 1)
+layout_mode = 2
+texture = ExtResource("5_n7ghd")
+
+[node name="RiceIcon" type="TextureRect" parent="Camera2D/GameHud/HUD/MealsContainer"]
+modulate = Color(0.0627451, 0.0627451, 0.0627451, 1)
+layout_mode = 2
+texture = ExtResource("6_nvl01")
+
+[node name="DrinkIcon" type="TextureRect" parent="Camera2D/GameHud/HUD/MealsContainer"]
+modulate = Color(0.0627451, 0.0627451, 0.0627451, 1)
+layout_mode = 2
+texture = ExtResource("7_ivps1")
+
+[node name="BreadIcon" type="TextureRect" parent="Camera2D/GameHud/HUD/MealsContainer"]
+modulate = Color(0.0627451, 0.0627451, 0.0627451, 1)
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("8_n7ghd")
+
+[node name="PauseButton" type="TextureButton" parent="Camera2D/GameHud/HUD"]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 12.0
+offset_right = 308.0
+offset_bottom = 28.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("9_606se")
+
+[node name="TimerContainer" type="HBoxContainer" parent="Camera2D/GameHud/HUD"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 10.0
+offset_right = 235.0
+offset_bottom = 33.0
+
+[node name="TimerIcon" type="TextureRect" parent="Camera2D/GameHud/HUD/TimerContainer"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("10_nvl01")
+expand_mode = 2
+
+[node name="TimerLabel" type="Label" parent="Camera2D/GameHud/HUD/TimerContainer"]
+texture_filter = 3
+layout_mode = 2
+text = "0:00"
+horizontal_alignment = 2
+
+[node name="HUDTimer" type="Timer" parent="Camera2D/GameHud/HUD/TimerContainer"]
+
+[node name="Gun" parent="." instance=ExtResource("3_bt0kc")]
+scale = Vector2(0.8, 0.8)
+
+[node name="HurtBox" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(-1, -1)
+rotation = 0.2617994
+shape = SubResource("RectangleShape2D_n7ghd")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+z_index = 100
+offset_left = -62.0
+offset_top = -88.0
+offset_right = 62.0
+offset_bottom = -63.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_a5sny")
+value = 100.0
+show_percentage = false
